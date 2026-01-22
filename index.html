@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samuel's Semester Project - Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <h1 class="project-heading">Samuel's Calculator <span class="sub-text">- My Semester Project -</span></h1>
+
+        <div class="calculator-container">
+            <div class="display-container">
+                <div class="expression-line" id="expressionLine"></div>
+                <div class="result-line" id="display">0</div>
+            </div>
+
+            <div class="control-bar">
+                <button class="btn-small history-btn" id="historyToggle">
+                    <i class="fas fa-history"></i> History
+                </button>
+            </div>
+
+            <div class="history-panel" id="historyPanel">
+                <h3>Calculation History</h3>
+                <ul id="historyList"></ul>
+                <button id="closeHistory" class="close-history">Close</button>
+            </div>
+
+            <div class="keys">
+                <button class="btn number" data-key="1">1</button>
+                <button class="btn number" data-key="2">2</button>
+                <button class="btn number" data-key="3">3</button>
+                <button class="btn operator" data-key="*">&times;</button>
+                <button class="btn operator" data-key="/">&div;</button>
+
+                <button class="btn number" data-key="4">4</button>
+                <button class="btn number" data-key="5">5</button>
+                <button class="btn number" data-key="6">6</button>
+                <button class="btn operator" data-key="+">+</button>
+                <button class="btn operator" data-key="-">&minus;</button>
+
+                <button class="btn number" data-key="7">7</button>
+                <button class="btn number" data-key="8">8</button>
+                <button class="btn number" data-key="9">9</button>
+                <button class="btn operator" data-key="%">%</button>
+                <button class="btn operator" data-key="^">^</button>
+
+                <button class="btn number" data-key=".">.</button>
+                <button class="btn number" data-key="0">0</button>
+                <button class="btn action" id="backspace" data-key="Backspace"><i class="fas fa-backspace"></i></button>
+                <button class="btn equals span-two" data-key="=">=</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

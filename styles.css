@@ -1,0 +1,198 @@
+/* Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f2f5;
+}
+
+/* Wrapper to keep heading and calculator centered */
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    padding: 20px;
+}
+
+/* Samuel's Calculator Heading Style */
+.project-heading {
+    color: #22252D; /* Dark grey matching the calculator body */
+    font-size: 2.2rem;
+    text-align: center;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.project-heading .sub-text {
+    display: block;
+    font-size: 1rem;
+    color: #F4A346; /* Orange matching the operators */
+    letter-spacing: 2px;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+/* Calculator Main Card */
+.calculator-container {
+    background-color: #22252D; /* Dark Navy/Black */
+    width: 100%;
+    max-width: 380px;
+    padding: 25px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Two-Line Display Styles */
+.display-container {
+    width: 100%;
+    height: 110px;
+    background-color: #3B4664; /* Muted Blue/Purple */
+    border-radius: 12px;
+    margin-bottom: 8px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: right;
+    color: white;
+}
+
+.expression-line {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+    min-height: 1.2rem;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.result-line {
+    font-size: 2.4rem;
+    font-weight: 600;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* History Bar */
+.control-bar {
+    display: flex;
+    justify-content: flex-end; /* Aligns history to right */
+    margin-bottom: 15px;
+}
+
+.btn-small {
+    border: none;
+    background: none;
+    color: #A5A5A5;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.btn-small:hover {
+    color: white;
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Keypad Grid */
+.keys {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 Columns */
+    gap: 12px;
+}
+
+/* General Button Styling */
+.btn {
+    border: none;
+    border-radius: 16px;
+    height: 60px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn:active { transform: scale(0.92); }
+
+/* Button Colors */
+.btn.number { background-color: #393E4E; color: white; }
+.btn.operator { background-color: #F4A346; color: white; font-size: 1.4rem; }
+.btn.action { background-color: #393E4E; color: white; }
+.btn.equals { background-color: #A5A5A5; color: black; }
+
+/* Special Utility Class */
+.btn.span-two { grid-column: span 2; } /* Makes button 2 columns wide */
+
+/* History Panel Overlay */
+.history-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(34, 37, 45, 0.98);
+    z-index: 100;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    color: white;
+}
+
+.history-panel.active { transform: translateY(0); }
+
+#historyList {
+    flex-grow: 1;
+    overflow-y: auto;
+    list-style: none;
+    margin-top: 15px;
+}
+
+#historyList li {
+    padding: 12px;
+    background: #3B4664;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    text-align: right;
+    border-left: 4px solid #F4A346;
+}
+
+.close-history {
+    background: #F4A346;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 450px) {
+    .project-heading { font-size: 1.6rem; }
+    .calculator-container { width: 95%; padding: 15px; }
+    .keys { gap: 8px; }
+    .btn { height: 50px; font-size: 1rem; border-radius: 12px; }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar { height: 4px; width: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
