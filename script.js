@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const resultDisplay = document.getElementById('display');
     const expressionLine = document.getElementById('expressionLine');
     const buttons = document.querySelectorAll('.btn');
+    const clearBtn = document.getElementById('clear');
     
     // History Elements
     const historyToggle = document.getElementById('historyToggle');
@@ -12,20 +13,29 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentInput = ""; 
     let history = [];
 
-    // Helper to identify math operators
     const isOperator = (char) => ['+', '-', '*', '/', '%', '^'].includes(char);
 
     // --- BUTTON CLICKS ---
     buttons.forEach(button => {
         button.addEventListener('click', () => {
+            // If it's the specific Clear button, skip the generic handler
+            if (button.id === 'clear') return; 
+            
             const val = button.getAttribute('data-key');
             handleInput(val);
         });
     });
 
-    // --- LOGIC FUNCTIONS ---
+    // --- CLEAR BUTTON LOGIC ---
+    clearBtn.addEventListener('click', clearAll);
 
-    // Handles logic for numbers, operators, backspace, and equals
+    function clearAll() {
+        currentInput = "";
+        expressionLine.textContent = "";
+        resultDisplay.textContent = "0";
+    }
+
+    // --- INPUT HANDLING ---
     function handleInput(value) {
         if (value === '=') {
             calculate();
@@ -35,67 +45,48 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             const lastChar = currentInput.slice(-1);
             
-            // Prevent starting with weird operators (except minus for negative numbers)
+            // Prevent starting with operators (except minus)
             if (currentInput === "" && isOperator(value) && value !== '-') return;
             
-            // Prevent double operators (e.g., "++")
+            // Prevent double operators
             if (isOperator(value) && isOperator(lastChar)) {
-                // Swap the last operator
                 currentInput = currentInput.slice(0, -1) + value;
             } else {
                 currentInput += value;
             }
             resultDisplay.textContent = currentInput;
         }
-        // Auto-scroll the display to the right as you type
         resultDisplay.scrollLeft = resultDisplay.scrollWidth;
     }
 
-    // Clears everything (Triggered by Keyboard 'Escape')
-    function clearAll() {
-        currentInput = "";
-        expressionLine.textContent = "";
-        resultDisplay.textContent = "0";
-    }
-
+    // --- CALCULATION LOGIC ---
     function calculate() {
         if (currentInput === "") return;
 
         try {
-            // Replace '^' with '**' for JavaScript math
             let mathString = currentInput.replace(/\^/g, '**');
 
-            // Detect Division by Zero
-            // Regex checks for "/0" not followed by a decimal point
+            // Undefined check for division by zero
             if (/\/\s*0(?!\.)/.test(mathString) || mathString.includes('/0')) {
                 throw new Error("Undefined");
             }
 
-            // Safe Evaluation
             const result = new Function('return ' + mathString)();
 
-            // Check if result is Infinity or NaN
             if (!isFinite(result)) throw new Error("Undefined");
 
-            // Format result (max 4 decimal places, remove trailing zeros)
             const finalResult = Number.isInteger(result) ? result : result.toFixed(4).replace(/\.?0+$/, '');
 
-            // Update UI
             expressionLine.textContent = currentInput + " =";
             resultDisplay.textContent = finalResult;
 
-            // Save to History
             saveToHistory(currentInput, finalResult);
 
-            // Set result as the start of the next calculation
             currentInput = finalResult.toString();
 
         } catch (error) {
-            // Show error message
             resultDisplay.textContent = error.message === "Undefined" ? "Undefined" : "Error";
             currentInput = "";
-            
-            // Reset to 0 after 1.5 seconds if it was an error
             setTimeout(() => { 
                  if(resultDisplay.textContent === "Error" || resultDisplay.textContent === "Undefined") {
                      resultDisplay.textContent = "0";
@@ -104,16 +95,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- HISTORY FUNCTIONS ---
+    // --- HISTORY LOGIC ---
     function saveToHistory(expr, res) {
         history.push(`${expr} = ${res}`);
-        // Keep only last 10 entries
         if (history.length > 10) history.shift();
     }
 
-    // Toggle History Panel
     historyToggle.addEventListener('click', () => {
-        // Render list in reverse order (newest first)
         historyList.innerHTML = history.slice().reverse().map(item => `<li>${item}</li>`).join('');
         historyPanel.classList.add('active');
     });
@@ -125,7 +113,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if ((e.key >= '0' && e.key <= '9') || e.key === '.' || isOperator(e.key)) handleInput(e.key);
         if (e.key === 'Enter') handleInput('=');
         if (e.key === 'Backspace') handleInput('Backspace');
-        // Use 'Escape' key for Clear functionality since there is no button
         if (e.key === 'Escape') clearAll();
     });
 });
